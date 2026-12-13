@@ -1,7 +1,7 @@
 {
   "name": "ctxpack",
   "version": "1.0.0",
-  "description": "Zero-dependency codebase context packer, AST skeletonizer, and secret redactor for LLMs.",
+  "description": "Codebase-to-prompt CLI & LLM context packer — AST-style signature skeletonizer and secret redactor with zero dependencies.",
   "type": "module",
   "license": "MIT",
   "author": "grimmerofhope <GrimmReaper0@users.noreply.github.com>",
@@ -24,12 +24,18 @@
   "keywords": [
     "llm",
     "context-engineering",
+    "codebase-to-prompt",
+    "repo-to-prompt",
     "prompt-packing",
+    "ast-skeletonizer",
     "token-counter",
     "secret-scanner",
+    "secret-redaction",
     "claude-code",
     "cursor",
+    "gemini",
     "developer-tools",
+    "zero-dependency",
     "cli"
   ],
   "engines": {
