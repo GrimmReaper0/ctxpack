@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Syntax check
+        run: npm run lint
+
+      - name: CLI smoke test
+        run: |
+          node ./cli/ctxpack.mjs --help
+          node ./cli/ctxpack.mjs ./cli --mode skeleton --format xml -o /tmp/pack.xml
+          test -s /tmp/pack.xml
+          node ./cli/ctxpack.mjs ./cli --mode strip-comments --format markdown -o /tmp/pack.md
+          test -s /tmp/pack.md
+          node ./cli/ctxpack.mjs ./cli --mode map --format json -o /tmp/pack.json
+          test -s /tmp/pack.json

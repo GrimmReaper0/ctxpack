@@ -1,0 +1,44 @@
+{
+  "name": "ctxpack",
+  "version": "1.0.0",
+  "description": "Zero-dependency codebase context packer, AST skeletonizer, and secret redactor for LLMs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "grimmerofhope <GrimmReaper0@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GrimmReaper0/ctxpack.git"
+  },
+  "homepage": "https://github.com/GrimmReaper0/ctxpack#readme",
+  "bugs": {
+    "url": "https://github.com/GrimmReaper0/ctxpack/issues"
+  },
+  "bin": {
+    "ctxpack": "./cli/ctxpack.mjs"
+  },
+  "files": [
+    "cli/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "llm",
+    "context-engineering",
+    "prompt-packing",
+    "token-counter",
+    "secret-scanner",
+    "claude-code",
+    "cursor",
+    "developer-tools",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node ./cli/ctxpack.mjs",
+    "lint": "node --check ./cli/ctxpack.mjs",
+    "cli:test": "node ./cli/ctxpack.mjs ./cli --mode skeleton --format xml",
+    "test": "node --check ./cli/ctxpack.mjs && node ./cli/ctxpack.mjs --help && node ./cli/ctxpack.mjs ./cli --mode skeleton --format xml && node ./cli/ctxpack.mjs ./cli --mode strip-comments --format markdown && node ./cli/ctxpack.mjs ./cli --mode map --format json"
+  }
+}
